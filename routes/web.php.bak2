@@ -1,0 +1,7 @@
+<?php
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\BankController;
+
+Route::get('/read', [BankController::class, 'read'])->name('read');
+Route::get('/edit', [BankController::class, 'edit'])->name('edit');
+Route::post('/edit', [BankController::class, 'update'])->name('update');

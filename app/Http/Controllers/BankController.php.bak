@@ -1,0 +1,59 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+
+class BankController extends Controller
+{
+    private $filePath = 'data/tabungan.txt';
+
+    private function readFile()
+    {
+        // Baca isi file dari storage/app/data/tabungan.txt
+        $contents = Storage::get($this->filePath);
+
+        // Pisahkan per baris & hapus spasi
+        $lines = array_map('trim', explode("\n", $contents));
+
+        // Ambil header dari baris pertama
+        $headers = str_getcsv(array_shift($lines), '|');
+
+        // Buat array asosiatif dari sisa baris
+        $rows = array_map(function ($line) use ($headers) {
+            return array_combine($headers, str_getcsv($line, '|'));
+        }, $lines);
+
+        return [$headers, $rows];
+    }
+
+    public function read()
+    {
+        [$headers, $rows] = $this->readFile();
+        return view('read', compact('headers', 'rows'));
+    }
+
+    public function edit()
+    {
+        [$headers, $rows] = $this->readFile();
+        return view('edit', compact('headers', 'rows'));
+    }
+
+    public function update(Request $request)
+    {
+        $headers = $request->input('headers');
+        $rows = $request->input('rows');
+
+        // Susun kembali isi file
+        $content = implode('|', $headers) . "\n";
+        foreach ($rows as $row) {
+            $content .= implode('|', $row) . "\n";
+        }
+
+        // Simpan ke file yang sama
+        Storage::put($this->filePath, trim($content));
+
+        return redirect()->route('read')->with('success', 'Data berhasil disimpan!');
+    }
+}

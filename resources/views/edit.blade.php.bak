@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Data</title>
+</head>
+<body>
+<h2>Edit Data Tabungan</h2>
+<form method="POST" action="{{ route('update') }}">
+    @csrf
+    @foreach ($headers as $header)
+        <input type="hidden" name="headers[]" value="{{ $header }}">
+    @endforeach
+    <table border="1" cellpadding="5">
+        <tr>
+            @foreach ($headers as $header)
+                <th>{{ $header }}</th>
+            @endforeach
+        </tr>
+        @foreach ($rows as $i => $row)
+            <tr>
+                @foreach ($headers as $j => $header)
+                    <td><input type="text" name="rows[{{ $i }}][{{ $j }}]" value="{{ $row[$header] }}"></td>
+                @endforeach
+            </tr>
+        @endforeach
+    </table>
+    <button type="submit">Simpan</button>
+</form>
+</body>
+</html>

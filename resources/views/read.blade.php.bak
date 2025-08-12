@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Read Data</title>
+</head>
+<body>
+<h2>Data Tabungan</h2>
+@if(session('success'))
+    <p style="color:green">{{ session('success') }}</p>
+@endif
+<table border="1" cellpadding="5">
+    <tr>
+        @foreach ($headers as $header)
+            <th>{{ $header }}</th>
+        @endforeach
+    </tr>
+    @foreach ($rows as $row)
+        <tr>
+            @foreach ($headers as $header)
+                <td>{{ $row[$header] }}</td>
+            @endforeach
+        </tr>
+    @endforeach
+</table>
+<a href="{{ route('edit') }}">Edit Data</a>
+</body>
+</html>
